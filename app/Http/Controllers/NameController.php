@@ -12,13 +12,20 @@ class NameController extends Controller
     }
 
     public function store(Request $request){
-        $validatedData = $request->validate([
-            'first_name'=> 'required|string',
-            'last_name'=> 'required|string'
-        ]);
+    $validatedData = $request->validate([
+        'first_name' => 'required|string',
+        'last_name' => 'required|string'
+    ]);
 
-        $name = Names::create($validatedData);
+    $name = Names::create($validatedData);
 
-        return response()->json(['success' => true,'message'=>'Created Successfuly','data'=>$name],200);
-    }
+    return response()->json([
+            'success' => true,
+            'message' => 'Name created successfully',
+            'data' => $name,
+        ])->header('Access-Control-Allow-Origin', '*')
+          ->header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
+          ->header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+}
+
 }
